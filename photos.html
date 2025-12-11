@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Art Gallery | Photos</title>
+    <style>
+      :root {
+        --bg: #f2f4f7;
+        --surface: #ffffff;
+        --text: #1f2a3d;
+        --muted: #5b6b7a;
+        --link: #1b5fbf;
+        --accent: #0bb7d4;
+        --badge: #eef5ff;
+        --shadow: 0 16px 40px rgba(10, 48, 92, 0.12);
+        --card-radius: 12px;
+        --border: #e6ebf2;
+        --footer: #151515;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 24px 0 32px;
+        font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+        color: var(--text);
+        background: radial-gradient(
+          circle at 20% 20%,
+          #f7fbff 0%,
+          #f2f4f7 36%,
+          #eef1f6 65%,
+          #f6f9ff 100%
+        );
+      }
+      a {
+        color: var(--link);
+        text-decoration: none;
+      }
+      .page {
+        max-width: 1180px;
+        margin: 0 auto;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        border-radius: 18px;
+        padding: 34px 34px 28px;
+      }
+      header {
+        text-align: center;
+        margin-bottom: 18px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 26px;
+        letter-spacing: 1px;
+      }
+      nav {
+        font-size: 14px;
+        margin-bottom: 10px;
+        color: var(--muted);
+      }
+      nav a {
+        color: var(--muted);
+        font-weight: 500;
+        margin: 0 10px;
+      }
+      nav a.active {
+        color: var(--link);
+        font-weight: 700;
+      }
+      .subtitle {
+        font-size: 17px;
+        font-style: italic;
+        color: var(--text);
+      }
+      .hero-copy {
+        text-align: center;
+        max-width: 760px;
+        margin: 18px auto 8px;
+        color: var(--muted);
+        line-height: 1.6;
+        font-size: 14px;
+      }
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 18px;
+        margin: 20px 0 26px;
+      }
+      .card {
+        position: relative;
+        overflow: hidden;
+        border-radius: var(--card-radius);
+        background: #0f172a;
+        min-height: 280px;
+        box-shadow: 0 12px 24px rgba(15, 23, 42, 0.16);
+      }
+      .card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.4s ease;
+      }
+      .card:hover img {
+        transform: scale(1.05);
+      }
+      .card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(0, 0, 0, 0) 40%,
+          rgba(0, 0, 0, 0.55) 100%
+        );
+        pointer-events: none;
+      }
+      .card .meta {
+        position: absolute;
+        inset: auto 14px 14px 14px;
+        color: #f6f8fb;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 13px;
+        line-height: 1.35;
+      }
+      .city {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.4px;
+        color: #c8e3ff;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .city span {
+        padding: 4px 8px;
+        background: rgba(200, 227, 255, 0.16);
+        border: 1px solid rgba(200, 227, 255, 0.32);
+        border-radius: 999px;
+      }
+      .caption {
+        font-weight: 600;
+      }
+      .details {
+        font-size: 12px;
+        color: #d8dfe9;
+      }
+      .section-title {
+        text-align: center;
+        font-size: 15px;
+        color: var(--muted);
+        margin: 14px 0 18px;
+        font-weight: 600;
+        letter-spacing: 0.2px;
+      }
+      .note {
+        margin: 6px auto 12px;
+        padding: 12px 14px;
+        background: #e8fbff;
+        color: #0e6b7f;
+        font-size: 13px;
+        text-align: center;
+        border-radius: 10px;
+        border: 1px solid #c3edf7;
+        max-width: 440px;
+        line-height: 1.5;
+      }
+      .bar {
+        margin: 12px auto 16px;
+        padding: 12px 14px;
+        background: #e9eef7;
+        color: var(--muted);
+        font-size: 13px;
+        text-align: center;
+        border-radius: 10px;
+        border: 1px solid #dbe4f3;
+        max-width: 520px;
+        line-height: 1.4;
+      }
+      .routes {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 16px;
+        margin: 10px 0 22px;
+      }
+      .route-card {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 14px;
+        background: linear-gradient(145deg, #fdfefe 0%, #f4f7fb 100%);
+        box-shadow: 0 6px 16px rgba(22, 45, 70, 0.08);
+      }
+      .route-title {
+        font-size: 14px;
+        font-weight: 700;
+        margin: 0 0 6px;
+      }
+      .route-meta {
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+      .footer-bar {
+        margin-top: 12px;
+        background: var(--footer);
+        color: #f2f2f2;
+        padding: 12px 14px;
+        text-align: center;
+        font-size: 12px;
+        border-radius: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <h1>ART GALLERY</h1>
+        <nav>
+          <a href="home.html">Home</a> |
+          <a class="active" href="#">Gallery</a>
+        </nav>
+        <div class="subtitle">Cities &amp; Landscapes</div>
+        <p class="hero-copy">
+          Curated urban moments, framed for light, color, and story. Scroll
+          through skylines, waterfronts, and hidden alleys that make every city
+          unforgettable.
+        </p>
+      </header>
+
+      <h3 class="section-title">Fresh picks from eighteen cities</h3>
+      <section class="gallery">
+        <div class="card">
+          <img src="images/Lucerne.jpg" alt="Lakeside town at blue hour" />
+          <div class="meta">
+            <div class="city"><span>Lucerne</span> Switzerland</div>
+            <div class="caption">Harbor quiet in blue hour</div>
+            <div class="details">
+              Still water, alpine silhouettes, lights waking up.
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <img src="images/Venice.jpg" alt="Venice canal at sunset" />
+          <div class="meta">
+            <div class="city"><span>Venice</span> Italy</div>
+            <div class="caption">Canal glow at dusk</div>
+            <div class="details">
+              Soft gold reflections, brick, and boats passing.
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <img src="images/torendo.jpg" alt="Toronto skyline at dusk" />
+          <div class="meta">
+            <div class="city"><span>Toronto</span> Canada</div>
+            <div class="caption">Skyline in lilac air</div>
+            <div class="details">
+              CN Tower peers over a calm, cotton-candy horizon.
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <img
+            src="images/Rovinj Croatia.jpg"
+            alt="Harbor town on the Adriatic"
+          />
+          <div class="meta">
+            <div class="city"><span>Rovinj</span> Croatia</div>
+            <div class="caption">Evening boats &amp; pastel walls</div>
+            <div class="details">
+              Harbor clinks, sun-warmed stone, cobalt water.
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <img
+            src="images/Los angles.jpg"
+            alt="Los Angeles skyline wide"
+          />
+          <div class="meta">
+            <div class="city"><span>Los Angeles</span> USA</div>
+            <div class="caption">Haze above the grid</div>
+            <div class="details">
+              Steel, glass, and the slow fade of a desert sunset.
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <img src="images/New York.jpg" alt="New York skyline from river" />
+          <div class="meta">
+            <div class="city"><span>New York</span> USA</div>
+            <div class="caption">City by the river</div>
+            <div class="details">
+              Skyscrapers mirrored in a gentle East River ripple.
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <img
+            src="images/lisbon.jpg"
+            alt="Lisbon tram street"
+          />
+          <div class="meta">
+            <div class="city"><span>Lisbon</span> Portugal</div>
+            <div class="caption">Tram climbing the hill</div>
+            <div class="details">
+              Azulejo tiles, yellow tramlines, morning chatter.
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <img
+            src="images/Porto.jpg"
+            alt="Porto"
+          />
+          <div class="meta">
+            <div class="city"><span>Porto</span> Portugal</div>
+            <div class="caption">Historic wine cellars along the river</div>
+            <div class="details">
+              Cable hums, cobbles gleam after a light rain.
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <img
+            src="images/Tokyo.jpg"
+            alt="Tokyo alley with neon lights"
+          />
+          <div class="meta">
+            <div class="city"><span>Tokyo</span> Japan</div>
+            <div class="caption">Neon alley hush</div>
+            <div class="details">
+              Lanterns glow, ramen steam, footsteps on wet stone.
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <img
+            src="images/Tallinn.jpg"
+            alt="Old town color street"
+          />
+          <div class="meta">
+            <div class="city"><span>Tallinn</span> Estonia</div>
+            <div class="caption">Pastel old town lane</div>
+            <div class="details">
+              Steeples peek, cobblestones echo midday footsteps.
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <img
+            src="images/London.jpg"
+            alt="London skyline with bridge"
+          />
+          <div class="meta">
+            <div class="city"><span>London</span> UK</div>
+            <div class="caption">Bridge into the city</div>
+            <div class="details">
+              A steel ribbon across the Thames, sky in gradients.
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <img
+            src="images/Hong Kong.jpg"
+            alt="Hong Kong dense skyline"
+          />
+          <div class="meta">
+            <div class="city"><span>Hong Kong</span> China</div>
+            <div class="caption">Stacked lights</div>
+            <div class="details">
+              Vertical living, harbor mist, neon veins at night.
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <img
+            src="images/Paris.jpg"
+            alt="Paris Eiffel Tower"
+          />
+          <div class="meta">
+            <div class="city"><span>Paris</span> France</div>
+            <div class="caption">Iron lattice at golden hour</div>
+            <div class="details">
+              The tower stands watch as the Seine flows quietly below.
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <img
+            src="images/Sydney.jpg"
+            alt="Sydney Opera House"
+          />
+          <div class="meta">
+            <div class="city"><span>Sydney</span> Australia</div>
+            <div class="caption">Sails on the harbor</div>
+            <div class="details">
+              White shells against blue water, a landmark in motion.
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <img
+            src="images/Dubai.jpg"
+            alt="Dubai skyline"
+          />
+          <div class="meta">
+            <div class="city"><span>Dubai</span> UAE</div>
+            <div class="caption">Desert meets the future</div>
+            <div class="details">
+              Glass towers rise from sand, reflecting endless sky.
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <img
+            src="images/Prague.jpg"
+            alt="Prague old town"
+          />
+          <div class="meta">
+            <div class="city"><span>Prague</span> Czech Republic</div>
+            <div class="caption">Medieval charm preserved</div>
+            <div class="details">
+              Cobblestones, spires, and the Vltava winding through history.
+            </div>
+          </div>
+        </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="note">
+        Which scene pulls you in first? Pause, breathe, pick a city to wander.
+      </div>
+
+      <h3 class="section-title">Three quick routes to explore</h3>
+      <div class="routes">
+        <div class="route-card">
+          <div class="route-title">Sunrise to Skyline</div>
+          <div class="route-meta">
+            Start at the harbor, catch first light, end atop the tallest deck
+            for a horizon-to-street contrast.
+          </div>
+        </div>
+        <div class="route-card">
+          <div class="route-title">Canals &amp; Cobblestones</div>
+          <div class="route-meta">
+            Glide along quiet canals, walk pastel lanes, pause for blue hour
+            reflections.
+          </div>
+        </div>
+        <div class="route-card">
+          <div class="route-title">Night Neon Loop</div>
+          <div class="route-meta">
+            Follow tramlines, step into neon alleys, finish where street food
+            smoke meets lantern light.
+          </div>
+        </div>
+      </div>
+
+      <div class="bar">
+        Emerging favorites: Helsinki, Lisbon, Tallinn, Seoul, New York, Hong
+        Kong, Tokyo — plus your own shortlist.
+      </div>
+      <div class="footer-bar">Art Gallery - Exploring the Beauty of Cities</div>
+    </div>
+  </body>
+</html>
